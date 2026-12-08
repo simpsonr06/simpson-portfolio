@@ -3,6 +3,8 @@ import { Geist, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CursorReticle } from "@/components/ui/CursorReticle";
+import { ContactModalProvider } from "@/components/ui/ContactModal";
+import { UniverseBackdrop } from "@/components/ui/UniverseBackdrop";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -61,18 +63,21 @@ export default function RootLayout({
       className={`${geistSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-[#04120c]"
-        >
-          Skip to content
-        </a>
-        <Navbar />
-        <CursorReticle />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <ContactModalProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-[#04120c]"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <UniverseBackdrop />
+          <CursorReticle />
+          <main id="main-content" className="relative z-10 flex-1">
+            {children}
+          </main>
+          <Footer />
+        </ContactModalProvider>
       </body>
     </html>
   );

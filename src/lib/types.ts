@@ -125,6 +125,8 @@ export interface Profile {
   subheadline: string;
   introduction: string[];
   email?: string;
+  phone?: string;
+  phoneHref?: string;
   resumeUrl?: string;
   availability: {
     enabled: boolean;

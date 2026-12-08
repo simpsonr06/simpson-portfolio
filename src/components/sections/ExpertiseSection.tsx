@@ -3,121 +3,149 @@
 import { useState } from "react";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { cn } from "@/lib/utils";
+import {
+  CapabilityConstellation,
+  type ConstellationNode,
+} from "@/components/sections/CapabilityConstellation";
 
-interface CapabilityNode {
-  id: string;
-  label: string;
-  cluster: "Security" | "AI & ML" | "Engineering";
-  summary: string;
-  connectedTo: string[];
-  tools: string[];
-  capabilities: string[];
-}
-
-const CAPABILITY_NODES: CapabilityNode[] = [
+const CONSTELLATION_NODES: ConstellationNode[] = [
   {
-    id: "appsec",
-    label: "Application Security",
+    id: "cybersecurity",
+    label: "Cybersecurity",
+    shortLabel: "CYBERSECURITY",
     cluster: "Security",
-    summary: "SSRF defense, input sanitization, DOM XSS mitigation, and API rate limiting.",
-    connectedTo: ["netsec", "threat-intel", "backend"],
-    tools: ["OWASP", "Burp Suite", "FastAPI", "Pytest"],
+    x: 110,
+    y: 74,
+    connectedTo: ["backend", "infrastructure", "research"],
+    summary:
+      "Defensive engineering, SSRF-hardened URL triage, RDAP domain telemetry, and exposure-graph modeling.",
     capabilities: [
-      "Zero-execution URL validation & private-subnet blocking",
-      "Sliding-window API rate limiting & schema enforcement",
+      "Zero-execution phishing heuristics & private-subnet SSRF blocking",
+      "Deterministic detection rules & OBSERVED vs INFERRED provenance",
+    ],
+    tools: ["OWASP", "Burp Suite", "Wireshark", "RDAP", "FastAPI"],
+    relatedProjects: [
+      { name: "Blue Force", href: "/projects/blue-force/" },
+      { name: "URL Risk Analyzer", href: "/projects/url-risk-analyzer/" },
     ],
   },
   {
-    id: "netsec",
-    label: "Network Security",
-    cluster: "Security",
-    summary: "Protocol telemetry inspection, exposure-path modeling, and defensive traffic analysis.",
-    connectedTo: ["appsec", "threat-intel", "devops"],
-    tools: ["Wireshark", "Nmap", "Linux"],
+    id: "ai-ml",
+    label: "AI / ML",
+    shortLabel: "AI / ML",
+    cluster: "AI & Data",
+    x: 285,
+    y: 62,
+    connectedTo: ["data-science", "backend", "research"],
+    summary:
+      "Grounded retrieval-augmented generation, deterministic evidence gating, and predictive modeling pipelines.",
     capabilities: [
-      "Identity-to-cloud blast-radius graph traversal",
-      "Packet & endpoint telemetry inspection",
+      "5-stage agentic RAG with <2 ms local out-of-domain refusal",
+      "Citation bounds checking & Voice AI TTFT serving simulation",
+    ],
+    tools: ["Groq SDK", "PyMuPDF", "Rank-BM25", "Scikit-learn", "PyTorch"],
+    relatedProjects: [
+      { name: "The Relay", href: "/projects/the-relay/" },
+      { name: "IVF Insight", href: "/projects/ivf-insight/" },
     ],
   },
   {
-    id: "threat-intel",
-    label: "Threat Intelligence",
-    cluster: "Security",
-    summary: "IOC normalization, RDAP domain telemetry, and deterministic detection rules.",
-    connectedTo: ["appsec", "netsec", "ai-llm"],
-    tools: ["RDAP", "SQLite WAL", "Python"],
+    id: "software-eng",
+    label: "Software Engineering",
+    shortLabel: "SOFTWARE ENG",
+    cluster: "Systems",
+    x: 455,
+    y: 96,
+    connectedTo: ["backend", "infrastructure"],
+    summary:
+      "Full-stack TypeScript, Next.js App Router, static-first architecture, and interactive data-driven interfaces.",
     capabilities: [
-      "OBSERVED vs INFERRED provenance separation",
-      "Explainable rule scoring without black-box claims",
+      "Static-export Next.js architectures & Three.js WebGL integration",
+      "Strict TypeScript schemas & WCAG-aligned keyboard accessibility",
     ],
-  },
-  {
-    id: "ai-llm",
-    label: "AI / LLM Engineering",
-    cluster: "AI & ML",
-    summary: "Grounded RAG pipelines, deterministic evidence gating, and latency-aware serving.",
-    connectedTo: ["ml", "backend", "threat-intel"],
-    tools: ["Groq SDK", "PyMuPDF", "Rank-BM25", "LangChain"],
-    capabilities: [
-      "Sub-2 ms Stage 3 local evidence refusal",
-      "Page-bounded citation validation & TTFT simulation",
-    ],
-  },
-  {
-    id: "ml",
-    label: "Machine Learning",
-    cluster: "AI & ML",
-    summary: "Chronological holdout evaluation, calibration drift diagnostics, and statistical auditing.",
-    connectedTo: ["ai-llm", "backend"],
-    tools: ["Scikit-learn", "Statsmodels", "PyTorch", "Pandas"],
-    capabilities: [
-      "Cohort conditioning & target-leakage prevention",
-      "CITL calibration drift & bootstrap CI evaluation",
+    tools: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Three.js"],
+    relatedProjects: [
+      { name: "Blue Force", href: "/projects/blue-force/" },
+      { name: "All Projects", href: "/projects/" },
     ],
   },
   {
     id: "backend",
-    label: "Backend Engineering",
-    cluster: "Engineering",
-    summary: "Typed REST APIs, async concurrency queues, and relational persistence.",
-    connectedTo: ["appsec", "ai-llm", "ml", "frontend", "devops"],
-    tools: ["FastAPI", "Python", "SQLAlchemy", "PostgreSQL", "SQLite"],
+    label: "Backend Systems",
+    shortLabel: "BACKEND",
+    cluster: "Systems",
+    x: 280,
+    y: 168,
+    connectedTo: ["cybersecurity", "ai-ml", "software-eng", "data-science", "infrastructure"],
+    summary:
+      "Typed REST APIs, async concurrency queues, rate limiting, and resilient relational persistence.",
     capabilities: [
       "AsyncIO concurrency & token-bucket TPM policing",
-      "Automated pytest integration & contract suites",
+      "SQLite WAL persistence & automated pytest verification suites",
+    ],
+    tools: ["FastAPI", "Python", "SQLAlchemy", "PostgreSQL", "SQLite", "Pytest"],
+    relatedProjects: [
+      { name: "URL Risk Analyzer", href: "/projects/url-risk-analyzer/" },
+      { name: "The Relay", href: "/projects/the-relay/" },
     ],
   },
   {
-    id: "frontend",
-    label: "Frontend Engineering",
-    cluster: "Engineering",
-    summary: "Static-first Next.js App Router, strict TypeScript, WebGL, and accessible UI systems.",
-    connectedTo: ["backend", "devops"],
-    tools: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Three.js", "GSAP"],
+    id: "data-science",
+    label: "Data Science",
+    shortLabel: "DATA SCIENCE",
+    cluster: "AI & Data",
+    x: 120,
+    y: 235,
+    connectedTo: ["ai-ml", "backend", "research"],
+    summary:
+      "Forensic dataset reconciliation, chronological holdout evaluation, and calibration drift diagnostics.",
     capabilities: [
-      "Interactive topology graphs & custom SVG diagrams",
-      "Reduced-motion & WCAG-aligned keyboard navigation",
+      "Cohort conditioning & target-leakage governance",
+      "CITL calibration drift, VIF collinearity & bootstrap CI audits",
     ],
+    tools: ["Pandas", "NumPy", "Statsmodels", "Scikit-learn"],
+    relatedProjects: [{ name: "IVF Insight", href: "/projects/ivf-insight/" }],
   },
   {
-    id: "devops",
-    label: "DevOps / Infrastructure",
-    cluster: "Engineering",
-    summary: "Containerized services, GitHub Actions CI/CD, and static Pages deployments.",
-    connectedTo: ["netsec", "backend", "frontend"],
-    tools: ["Docker", "GitHub Actions", "Git", "Vercel"],
+    id: "research",
+    label: "Research & Experimentation",
+    shortLabel: "RESEARCH",
+    cluster: "AI & Data",
+    x: 295,
+    y: 266,
+    connectedTo: ["cybersecurity", "ai-ml", "data-science"],
+    summary:
+      "Reproducible empirical experiments distinguishing completed benchmarks from ongoing and proposed tracks.",
     capabilities: [
-      "Reproducible Docker Compose & health/readiness probes",
-      "Automated static export & basePath workflows",
+      "Canonical dataset reconciliation & latency/rate-limit profiling",
+      "Transparent limitation reporting & negative-finding discipline",
+    ],
+    tools: ["Pytest", "Jupyter", "BibTeX", "Git"],
+    relatedProjects: [{ name: "Research Archive", href: "/research/" }],
+  },
+  {
+    id: "infrastructure",
+    label: "Infrastructure",
+    shortLabel: "INFRASTRUCTURE",
+    cluster: "Systems",
+    x: 455,
+    y: 235,
+    connectedTo: ["cybersecurity", "software-eng", "backend"],
+    summary:
+      "Containerized services, GitHub Actions CI/CD, and static GitHub Pages deployment automation.",
+    capabilities: [
+      "Docker & Compose packaging with persistent storage volumes",
+      "Automated static export & basePath CI/CD workflows",
+    ],
+    tools: ["Docker", "GitHub Actions", "Git", "Vercel", "Linux"],
+    relatedProjects: [
+      { name: "URL Risk Analyzer", href: "/projects/url-risk-analyzer/" },
     ],
   },
 ];
 
 export function ExpertiseSection() {
-  const [selectedId, setSelectedId] = useState<string>("appsec");
-  const active =
-    CAPABILITY_NODES.find((n) => n.id === selectedId) ?? CAPABILITY_NODES[0];
+  const [selectedId, setSelectedId] = useState<string>("cybersecurity");
 
   return (
     <MotionSection
@@ -126,106 +154,16 @@ export function ExpertiseSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="03 / Capability Map"
+          index="03 / Capability Constellation"
           title="Connected technical domains"
-          description="Select a domain to inspect its connected engineering disciplines, verified capabilities, and core tooling."
+          description="Explore how cybersecurity, applied AI, software architecture, and research reinforce each other across verified builds."
         />
 
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Interactive Domain Selector Grid */}
-          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-            {CAPABILITY_NODES.map((node) => {
-              const isSelected = node.id === active?.id;
-              const isConnected = active?.connectedTo.includes(node.id);
-              return (
-                <button
-                  key={node.id}
-                  type="button"
-                  onClick={() => setSelectedId(node.id)}
-                  aria-pressed={isSelected}
-                  className={cn(
-                    "flex flex-col justify-between rounded-lg border p-4 text-left transition-all",
-                    isSelected
-                      ? "border-accent bg-elevated"
-                      : isConnected
-                        ? "border-cyan/40 bg-surface hover:border-cyan/70"
-                        : "border-border bg-surface/60 hover:border-[#2d3832]"
-                  )}
-                >
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                      {node.cluster}
-                    </span>
-                    {isSelected ? (
-                      <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-                    ) : isConnected ? (
-                      <span className="font-mono text-[10px] text-cyan">
-                        linked
-                      </span>
-                    ) : null}
-                  </div>
-                  <span className="mt-2 text-sm font-semibold text-foreground">
-                    {node.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Domain Instrumentation Panel */}
-          {active ? (
-            <div className="flex flex-col justify-between rounded-lg border border-border bg-surface p-6 sm:p-8 lg:col-span-5">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                    {active.cluster} Domain
-                  </span>
-                  <span className="font-mono text-[11px] text-cyan">
-                    {active.connectedTo.length} connected nodes
-                  </span>
-                </div>
-
-                <h3 className="mt-3 text-2xl font-semibold text-foreground">
-                  {active.label}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {active.summary}
-                </p>
-
-                <ul className="mt-5 space-y-2 border-t border-border/80 pt-5">
-                  {active.capabilities.map((cap) => (
-                    <li
-                      key={cap}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-foreground/90"
-                    >
-                      <span
-                        className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent"
-                        aria-hidden="true"
-                      />
-                      <span>{cap}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 border-t border-border pt-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                  Core Tooling
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {active.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ) : null}
-        </div>
+        <CapabilityConstellation
+          nodes={CONSTELLATION_NODES}
+          activeId={selectedId}
+          onSelect={setSelectedId}
+        />
       </div>
     </MotionSection>
   );

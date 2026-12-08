@@ -56,6 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <motion.article
       ref={cardRef}
+      data-cursor="INSPECT"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={
