@@ -92,6 +92,7 @@ export function ProjectsSection() {
                   src={assetPath(flagship.image)}
                   alt={flagship.imageAlt ?? flagship.name}
                   fill
+                  loading="eager"
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover object-top"
                 />

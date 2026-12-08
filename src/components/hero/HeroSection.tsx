@@ -5,14 +5,15 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { SignalCoreLoader } from "@/components/hero/SignalCoreLoader";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useContactModal } from "@/components/ui/ContactModal";
 import { profile } from "@/data/profile";
 
 const SIGNAL_DOMAINS = [
-  "CYBERSECURITY",
-  "AI SYSTEMS",
-  "SOFTWARE ENGINEERING",
-  "RESEARCH",
+  { label: "CYBERSECURITY", href: "/projects/" },
+  { label: "AI SYSTEMS", href: "/research/" },
+  { label: "SOFTWARE ENGINEERING", href: "#expertise" },
+  { label: "RESEARCH", href: "/writing/" },
 ] as const;
 
 export function HeroSection() {
@@ -84,16 +85,19 @@ export function HeroSection() {
             {...fadeUp(0.24)}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <Link
-              href="/projects/"
-              className="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-[#04120c] transition-all hover:opacity-90"
-            >
-              Explore Projects
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+            <MagneticButton>
+              <Link
+                href="/projects/"
+                data-cursor="OPEN"
+                className="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-[#04120c] transition-all hover:opacity-90"
+              >
+                Explore Projects
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </MagneticButton>
 
             <button
               type="button"
@@ -129,9 +133,10 @@ export function HeroSection() {
             className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/80 pt-5"
           >
             {SIGNAL_DOMAINS.map((domain, idx) => (
-              <span
-                key={domain}
-                className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-muted"
+              <Link
+                key={domain.label}
+                href={domain.href}
+                className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-muted transition-colors hover:text-foreground"
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
@@ -139,8 +144,8 @@ export function HeroSection() {
                   }`}
                   aria-hidden="true"
                 />
-                {domain}
-              </span>
+                {domain.label}
+              </Link>
             ))}
           </motion.div>
         </div>

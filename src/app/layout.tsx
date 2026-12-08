@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CursorReticle } from "@/components/ui/CursorReticle";
 import { ContactModalProvider } from "@/components/ui/ContactModal";
+import { UniverseBackdrop } from "@/components/ui/UniverseBackdrop";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -70,8 +71,9 @@ export default function RootLayout({
             Skip to content
           </a>
           <Navbar />
+          <UniverseBackdrop />
           <CursorReticle />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="relative z-10 flex-1">
             {children}
           </main>
           <Footer />
