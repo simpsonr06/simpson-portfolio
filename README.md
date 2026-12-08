@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simpson R. — Engineering Portfolio
 
-## Getting Started
+Static-first personal engineering portfolio for **Simpson R.**, built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, and Lucide React, configured for GitHub Pages deployment.
 
-First, run the development server:
+## Architecture & Stack
+
+- **Framework:** Next.js 16 (App Router, `output: "export"`)
+- **Language:** TypeScript (strict mode)
+- **Styling:** Tailwind CSS v4 with custom dark minimalist design tokens (`#090B0A` background, `#111512` surface, `#10B981` accent)
+- **Typography:** Geist & JetBrains Mono via `next/font/google`
+- **Motion & Icons:** Framer Motion (with `prefers-reduced-motion` support) & Lucide React
+- **Deployment:** GitHub Actions → GitHub Pages (`out/`)
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Verification & Static Build
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For GitHub Pages project-site subpath builds:
 
-## Learn More
+```bash
+NEXT_PUBLIC_BASE_PATH=/simpson-portfolio npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Content Configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All portfolio content is separated from presentation in `src/data/`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/data/profile.ts` — identity, headline, contact email (placeholder until configured), social links, optional resume & availability
+- `src/data/projects.ts` — project showcase with verified implementation statuses
+- `src/data/expertise.ts` — technical capabilities across 6 engineering domains
+- `src/data/experience.ts` — verified internships, technical leadership, and engineering experience
+- `src/data/research.ts` — applied research and experimentation tracks

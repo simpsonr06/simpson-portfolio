@@ -1,0 +1,90 @@
+"use client";
+
+import { ArrowUp } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { profile } from "@/data/profile";
+
+const FOOTER_LINKS = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#expertise", label: "Expertise" },
+  { href: "#experience", label: "Experience" },
+  { href: "#research", label: "Research" },
+  { href: "#contact", label: "Contact" },
+];
+
+export function Footer() {
+  const year = new Date().getFullYear();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <footer className="border-t border-border bg-surface/60">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-foreground">
+              {profile.brand}
+            </p>
+            <p className="mt-1 text-xs text-muted">
+              {profile.designation} · Cybersecurity, AI & Software Engineering
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
+          <p className="font-mono text-xs text-muted">
+            © {year} {profile.name}. Built with Next.js & TypeScript.
+          </p>
+
+          <div className="flex items-center gap-4">
+            {profile.socialLinks.map((item) => (
+              <a
+                key={item.platform}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-accent"
+              >
+                {item.platform === "github" ? (
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                ) : (
+                  <LinkedInIcon className="h-3.5 w-3.5" />
+                )}
+                <span>{item.label}</span>
+              </a>
+            ))}
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-accent/50 hover:text-foreground"
+            >
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+              Back to top
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
