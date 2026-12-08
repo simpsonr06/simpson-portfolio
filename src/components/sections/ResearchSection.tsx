@@ -1,8 +1,10 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, FileCode2 } from "lucide-react";
 import { researchItems } from "@/data/research";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { DomainVisual } from "@/components/visualizations/DomainVisuals";
 
 export function ResearchSection() {
   return (
@@ -16,6 +18,20 @@ export function ResearchSection() {
           title="Technical investigations & prototypes"
           description="Applied research across grounded voice AI, zero-execution phishing triage, and defensive ML security."
         />
+
+        <div className="mb-8 flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface/70 px-6 py-4 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+              Research Topology (Illustrative)
+            </p>
+            <p className="mt-1 text-xs text-muted">
+              Connecting retrieval verification, adversarial robustness, and defensive telemetry.
+            </p>
+          </div>
+          <div className="w-full max-w-xs">
+            <DomainVisual variant="research" />
+          </div>
+        </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
           {researchItems.map((item) => (
@@ -55,17 +71,28 @@ export function ResearchSection() {
                 </ul>
               </div>
 
-              {item.repoUrl ? (
-                <div className="mt-6 border-t border-border pt-4">
-                  <a
-                    href={item.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-opacity hover:opacity-80"
-                  >
-                    Inspect Repository
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+              {item.repoUrl || item.caseStudyUrl ? (
+                <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-border pt-4">
+                  {item.caseStudyUrl ? (
+                    <Link
+                      href={item.caseStudyUrl}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-opacity hover:opacity-80"
+                    >
+                      <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      Case Study
+                    </Link>
+                  ) : null}
+                  {item.repoUrl ? (
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-foreground transition-colors hover:text-accent"
+                    >
+                      Inspect Repository
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </div>
               ) : (
                 <div className="mt-6 border-t border-border pt-4">
