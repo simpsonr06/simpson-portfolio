@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -45,6 +47,15 @@ export function AboutSection() {
                 {paragraph}
               </p>
             ))}
+            <div className="pt-2">
+              <Link
+                href="/about/"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-opacity hover:opacity-80"
+              >
+                Read full background
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="space-y-4 lg:col-span-5">

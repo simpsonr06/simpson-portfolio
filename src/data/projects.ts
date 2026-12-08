@@ -8,6 +8,7 @@ export const projects: Project[] = [
     description:
       "Modular prototype for security posture monitoring, identity and cloud exposure graph traversal, deterministic threat detection rules, and correlated incident timelines operating on synthetic telemetry.",
     domain: "Cybersecurity",
+    categories: ["Cybersecurity", "Software Engineering", "Experiments"],
     status: "Prototype",
     stack: ["TypeScript", "React Flow", "Python", "FastAPI", "SQLAlchemy"],
     image: "/projects/blue-force.png",
@@ -22,60 +23,13 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: "aeris",
-    name: "AERIS",
-    summary: "Biomedical AI Engineering Platform",
-    description:
-      "Research-grade biomedical AI engineering platform developed in a private research repository with modular configuration, structured verification tests, and reproducible evaluation workflows.",
-    domain: "Biomedical AI",
-    status: "In development",
-    stack: ["Python", "Pytest", "Research Pipelines"],
-    highlights: [
-      "Private research repository — source code and internal specifications are not publicly exposed",
-      "Structured configuration management and unit/integration test scaffolding",
-    ],
-    visibilityNote: "Private research repository",
-    featured: true,
-  },
-  {
-    id: "threat-atlas",
-    name: "ThreatAtlas",
-    summary: "Unified Cyber Threat Intelligence & Detection Platform",
-    description:
-      "Security-engineering platform for collecting, normalizing, enriching, and correlating public threat intelligence feeds against authorized lab telemetry.",
-    domain: "Threat Intelligence",
-    status: "Prototype",
-    stack: ["Python", "FastAPI", "SQLite", "Pytest"],
-    githubUrl: "https://github.com/simpsonr06/ThreatAtlas",
-    highlights: [
-      "Lightweight FastAPI service with liveness and readiness health probes",
-      "SQLite persistence and automated test suite for local verification",
-      "Designed around strict evidence discipline: IOC matches treated as context, not proof",
-    ],
-    featured: true,
-  },
-  {
-    id: "data-vault",
-    name: "DataVault",
-    summary: "Secure Data Governance & Storage Architecture",
-    description:
-      "Early-stage architectural concept exploring encrypted storage boundaries, access-control auditing, and verifiable data lifecycle management.",
-    domain: "Data & Security Systems",
-    status: "Concept",
-    stack: ["Architecture", "Access Control", "Cryptography"],
-    highlights: [
-      "Explicit placeholder — repository and implementation artifacts are pending publication",
-    ],
-    visibilityNote: "Concept placeholder",
-    featured: true,
-  },
-  {
     id: "ivf-insight",
     name: "IVF Insight",
     summary: "Clinical Data Analysis & Predictive Modelling",
     description:
       "Reproducible retrospective investigation of 5,000 IVF treatment cycles evaluating cohort selection effects, multivariable suppression, and chronological holdout calibration drift.",
     domain: "Clinical ML & Data Science",
+    categories: ["AI / ML", "Research"],
     status: "Tested",
     stack: ["Python", "Scikit-learn", "Statsmodels", "FastAPI", "React", "TypeScript"],
     githubUrl: "https://github.com/simpsonr06/ivf-insight",
@@ -94,6 +48,7 @@ export const projects: Project[] = [
     description:
       "Production-deployed custom print storefront and administrative operations platform featuring catalogue browsing, cart and checkout flows, and an order management dashboard.",
     domain: "Full-Stack Engineering",
+    categories: ["Software Engineering"],
     status: "Deployed",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
     image: "/projects/print-it.png",
@@ -106,5 +61,93 @@ export const projects: Project[] = [
     visibilityNote: "Private repository · Live deployment public",
     featured: true,
   },
+  {
+    id: "the-relay",
+    name: "The Relay",
+    summary: "Voice AI RAG Pipeline & Model-Serving Simulation",
+    description:
+      "5-stage agentic RAG pipeline and calibrated asyncio model-serving simulator reconciling 804 execution records with sub-2 ms out-of-domain evidence gating and citation validation.",
+    domain: "Voice AI & RAG",
+    categories: ["AI / ML", "Research", "Experiments"],
+    status: "Tested",
+    stack: ["Python", "Groq SDK", "PyMuPDF", "Rank-BM25", "FastAPI", "AsyncIO"],
+    githubUrl: "https://github.com/simpsonr06/the-relay",
+    caseStudyUrl: "/projects/the-relay/",
+    highlights: [
+      "Stage 3 deterministic evidence gating refuses ungrounded queries in <2 ms",
+      "804 canonical execution records reconciled across an 18-configuration retrieval matrix",
+      "Calibrated SimulatedServingProvider modeling TTFT and token-bucket TPM policing",
+    ],
+    featured: false,
+  },
+  {
+    id: "url-risk-analyzer",
+    name: "URL Risk Analyzer",
+    summary: "Zero-Execution Phishing Triage & RDAP Telemetry API",
+    description:
+      "SSRF-hardened FastAPI service evaluating suspicious URLs via Shannon entropy, Levenshtein brand-impersonation scoring, and asynchronous RDAP domain-age telemetry.",
+    domain: "Cybersecurity",
+    categories: ["Cybersecurity", "Software Engineering"],
+    status: "Tested",
+    stack: ["Python", "FastAPI", "SQLite (WAL)", "RDAP", "Docker", "Pytest"],
+    githubUrl: "https://github.com/simpsonr06/url-risk-analyser",
+    caseStudyUrl: "/projects/url-risk-analyzer/",
+    highlights: [
+      "38 automated tests passing across validation, heuristics, entropy, and SSRF defense",
+      "Zero outbound HTTP requests to submitted target URLs; private/loopback IPs blocked",
+      "SQLite WAL persistence with sliding-window rate limiting and Docker packaging",
+    ],
+    featured: false,
+  },
+  {
+    id: "threat-atlas",
+    name: "ThreatAtlas",
+    summary: "Unified Cyber Threat Intelligence & Detection Platform",
+    description:
+      "Security-engineering platform for collecting, normalizing, enriching, and correlating public threat intelligence feeds against authorized lab telemetry.",
+    domain: "Threat Intelligence",
+    categories: ["Cybersecurity", "Experiments"],
+    status: "Prototype",
+    stack: ["Python", "FastAPI", "SQLite", "Pytest"],
+    githubUrl: "https://github.com/simpsonr06/ThreatAtlas",
+    highlights: [
+      "Lightweight FastAPI service with liveness and readiness health probes",
+      "SQLite persistence and automated test suite for local verification",
+      "Designed around strict evidence discipline: IOC matches treated as context, not proof",
+    ],
+    featured: true,
+  },
+  {
+    id: "aeris",
+    name: "AERIS",
+    summary: "Biomedical AI Engineering Platform",
+    description:
+      "Research-grade biomedical AI engineering platform developed in a private research repository with modular configuration, structured verification tests, and reproducible evaluation workflows.",
+    domain: "Biomedical AI",
+    categories: ["AI / ML", "Research"],
+    status: "In development",
+    stack: ["Python", "Pytest", "Research Pipelines"],
+    highlights: [
+      "Private research repository — source code and internal specifications are not publicly exposed",
+      "Structured configuration management and unit/integration test scaffolding",
+    ],
+    visibilityNote: "Private research repository",
+    featured: true,
+  },
+  {
+    id: "data-vault",
+    name: "DataVault",
+    summary: "Secure Data Governance & Storage Architecture",
+    description:
+      "Early-stage architectural concept exploring encrypted storage boundaries, access-control auditing, and verifiable data lifecycle management.",
+    domain: "Data & Security Systems",
+    categories: ["Cybersecurity", "Software Engineering"],
+    status: "Concept",
+    stack: ["Architecture", "Access Control", "Cryptography"],
+    highlights: [
+      "Explicit placeholder — repository and implementation artifacts are pending publication",
+    ],
+    visibilityNote: "Concept placeholder",
+    featured: true,
+  },
 ];
-

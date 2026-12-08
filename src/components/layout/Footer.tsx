@@ -1,17 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/data/profile";
 
 const FOOTER_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#expertise", label: "Expertise" },
-  { href: "#experience", label: "Experience" },
-  { href: "#research", label: "Research" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/writing/", label: "Writing" },
+  { href: "/research/", label: "Research" },
+  { href: "/shelf/", label: "Shelf" },
+  { href: "/about/", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Footer() {
@@ -34,12 +35,12 @@ export function Footer() {
             </h2>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="self-start rounded-md border border-border bg-background px-4 py-2.5 font-mono text-xs text-foreground transition-colors hover:border-accent/50 hover:text-accent md:self-end"
           >
             Get in Touch
-          </a>
+          </Link>
         </div>
 
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
@@ -51,12 +52,12 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="transition-colors hover:text-foreground"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

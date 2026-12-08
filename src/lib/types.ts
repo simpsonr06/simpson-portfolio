@@ -7,6 +7,13 @@ export type ProjectStatus =
   | "Deployed"
   | "Archived";
 
+export type ProjectCategory =
+  | "Cybersecurity"
+  | "AI / ML"
+  | "Software Engineering"
+  | "Research"
+  | "Experiments";
+
 export type ProjectDomain =
   | "Cybersecurity"
   | "Biomedical AI"
@@ -22,6 +29,7 @@ export interface Project {
   summary: string;
   description: string;
   domain: ProjectDomain;
+  categories: ProjectCategory[];
   status: ProjectStatus;
   stack: string[];
   image?: string;
@@ -53,15 +61,54 @@ export interface Experience {
   verified: boolean;
 }
 
+export type ResearchStage =
+  | "Proposed"
+  | "Ongoing"
+  | "Completed Experiment"
+  | "Published";
+
 export interface ResearchItem {
   id: string;
   title: string;
   area: string;
+  stage: ResearchStage;
   status: ProjectStatus;
+  researchQuestion: string;
+  motivation: string;
+  methodology: string;
   summary: string;
+  findings: string[];
+  limitations: string[];
+  references: Array<{ label: string; url?: string }>;
+  relatedProjects: Array<{ name: string; href: string }>;
   focusPoints: string[];
   repoUrl?: string;
   caseStudyUrl?: string;
+}
+
+export interface WritingArticle {
+  slug: string;
+  title: string;
+  summary: string;
+  publishedAt: string;
+  category: string;
+  readingTime: string;
+  tags: string[];
+  sections: Array<{
+    heading: string;
+    paragraphs: string[];
+  }>;
+  references: Array<{ label: string; url?: string }>;
+  relatedCaseStudy?: string;
+}
+
+export interface ShelfItem {
+  id: string;
+  title: string;
+  creator: string;
+  category: "Research Papers" | "Tools" | "Open-Source & Datasets";
+  note: string;
+  url?: string;
 }
 
 export interface SocialLink {
@@ -85,4 +132,3 @@ export interface Profile {
   };
   socialLinks: SocialLink[];
 }
-
