@@ -1,17 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/data/profile";
 
 const FOOTER_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#expertise", label: "Expertise" },
-  { href: "#experience", label: "Experience" },
-  { href: "#research", label: "Research" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/writing/", label: "Writing" },
+  { href: "/research/", label: "Research" },
+  { href: "/shelf/", label: "Shelf" },
+  { href: "/about/", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Footer() {
@@ -22,24 +23,46 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border bg-surface/60">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-border pb-10 md:flex-row md:items-end">
+    <footer className="relative overflow-hidden border-t border-border bg-surface/70">
+      {/* Subtle procedural signal horizon graphic */}
+      <svg
+        viewBox="0 0 1200 180"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 w-full opacity-25"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 120 Q300 40 600 100 T1200 70"
+          stroke="#10B981"
+          strokeOpacity="0.45"
+          strokeWidth="1"
+        />
+        <path
+          d="M0 140 Q360 70 720 125 T1200 95"
+          stroke="#22D3EE"
+          strokeOpacity="0.25"
+          strokeWidth="1"
+          strokeDasharray="4 6"
+        />
+      </svg>
+
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-10 px-4 py-16 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 border-b border-border pb-12 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-              {profile.brand}
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+              {profile.brand} · SIGNAL
             </p>
-            <h2 className="mt-3 max-w-xl text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
               LET&apos;S BUILD SOMETHING MEANINGFUL.
             </h2>
           </div>
 
-          <a
-            href="#contact"
-            className="self-start rounded-md border border-border bg-background px-4 py-2.5 font-mono text-xs text-foreground transition-colors hover:border-accent/50 hover:text-accent md:self-end"
+          <Link
+            href="/#contact"
+            className="self-start rounded-md bg-accent px-5 py-2.5 font-mono text-xs font-medium text-[#04120c] transition-opacity hover:opacity-90 md:self-end"
           >
             Get in Touch
-          </a>
+          </Link>
         </div>
 
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
@@ -51,12 +74,12 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="transition-colors hover:text-foreground"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -65,7 +88,7 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
           <p className="font-mono text-xs text-muted">
-            © {year} {profile.name}. Built with Next.js &amp; TypeScript.
+            © {year} {profile.name}. Built with Next.js, TypeScript &amp; Three.js.
           </p>
 
           <div className="flex items-center gap-4">

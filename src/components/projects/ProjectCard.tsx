@@ -12,82 +12,13 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, FileCode2, Lock } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { ProjectDiagram } from "@/components/graphics/ProjectDiagrams";
 import type { Project } from "@/lib/types";
 import { assetPath } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 
 interface ProjectCardProps {
   project: Project;
-}
-
-function CardVisualFallback({ project }: { project: Project }) {
-  return (
-    <div className="relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden border-b border-border bg-background p-5">
-      {/* Subtle project-specific schematic pattern */}
-      {project.id === "aeris" ? (
-        <svg
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
-          viewBox="0 0 320 180"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="240" cy="90" r="54" stroke="#10B981" strokeWidth="1" strokeDasharray="4 4" />
-          <circle cx="240" cy="90" r="28" stroke="#242B26" strokeWidth="1" />
-          <path d="M40 120 Q120 40 200 100 T300 70" stroke="#10B981" strokeOpacity="0.45" strokeWidth="1.2" />
-        </svg>
-      ) : project.id === "threat-atlas" ? (
-        <svg
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-30"
-          viewBox="0 0 320 180"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M40 130 L110 60 L190 110 L270 45" stroke="#10B981" strokeOpacity="0.5" strokeWidth="1.2" />
-          <path d="M110 60 L230 140 M190 110 L280 120" stroke="#242B26" strokeWidth="1" />
-          {[
-            [40, 130],
-            [110, 60],
-            [190, 110],
-            [270, 45],
-          ].map(([cx, cy], idx) => (
-            <circle key={idx} cx={cx} cy={cy} r="3.5" fill="#10B981" />
-          ))}
-        </svg>
-      ) : project.id === "ivf-insight" ? (
-        <svg
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-30"
-          viewBox="0 0 320 180"
-          fill="none"
-          aria-hidden="true"
-        >
-          <line x1="36" y1="144" x2="284" y2="36" stroke="#242B26" strokeWidth="1" strokeDasharray="3 3" />
-          <path d="M36 144 C96 138 140 88 284 36" stroke="#10B981" strokeWidth="1.5" />
-          <path d="M36 144 C110 142 170 112 284 54" stroke="#929B94" strokeOpacity="0.4" strokeWidth="1" />
-        </svg>
-      ) : (
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#242b26_1px,transparent_1px)] [background-size:16px_16px] opacity-80"
-          aria-hidden="true"
-        />
-      )}
-
-      <div className="relative z-10 flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-          {"// system architecture"}
-        </span>
-        {project.visibilityNote ? (
-          <span className="inline-flex items-center gap-1 rounded border border-border bg-surface/90 px-2 py-0.5 font-mono text-[11px] text-muted">
-            <Lock className="h-3 w-3" aria-hidden="true" />
-            {project.visibilityNote}
-          </span>
-        ) : null}
-      </div>
-
-      <div className="relative z-10 font-mono text-xs text-muted/90">
-        {project.stack.slice(0, 3).join(" · ")}
-      </div>
-    </div>
-  );
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
@@ -97,11 +28,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [3, -3]), {
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [2.5, -2.5]), {
     stiffness: 240,
     damping: 26,
   });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-3, 3]), {
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-2.5, 2.5]), {
     stiffness: 240,
     damping: 26,
   });
@@ -136,7 +67,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               transformPerspective: 900,
             }
       }
-      className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-elevated/60"
+      className="group flex flex-col justify-between overflow-hidden rounded-lg border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-elevated/60"
     >
       <div>
         {project.image ? (
@@ -150,7 +81,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
             />
           </div>
         ) : (
-          <CardVisualFallback project={project} />
+          <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-background p-3">
+            {project.visibilityNote ? (
+              <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded border border-border bg-surface/90 px-2 py-0.5 font-mono text-[10px] text-muted">
+                <Lock className="h-2.5 w-2.5" aria-hidden="true" />
+                {project.visibilityNote}
+              </span>
+            ) : null}
+            <ProjectDiagram projectId={project.id} />
+          </div>
         )}
 
         <div className="p-6">
@@ -196,7 +135,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted transition-colors duration-200 group-hover:border-[#323c35] group-hover:text-foreground/90"
+              className="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted transition-colors duration-200 group-hover:border-[#2d3832] group-hover:text-foreground/90"
             >
               {tech}
             </span>

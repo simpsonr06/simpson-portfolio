@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, FileCode2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileCode2 } from "lucide-react";
 import { researchItems } from "@/data/research";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,6 +7,8 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { DomainVisual } from "@/components/visualizations/DomainVisuals";
 
 export function ResearchSection() {
+  const featuredResearch = researchItems.slice(0, 3);
+
   return (
     <MotionSection
       id="research"
@@ -34,7 +36,7 @@ export function ResearchSection() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
-          {researchItems.map((item) => (
+          {featuredResearch.map((item) => (
             <article
               key={item.id}
               className="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors hover:border-[#323c35]"
@@ -103,6 +105,16 @@ export function ResearchSection() {
               )}
             </article>
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-end">
+          <Link
+            href="/research/"
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 font-mono text-xs text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            Explore Research Archive ({researchItems.length})
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </MotionSection>
