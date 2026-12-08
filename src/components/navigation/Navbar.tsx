@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
+import { useContactModal } from "@/components/ui/ContactModal";
 import { profile } from "@/data/profile";
 import { assetPath, cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { openContactModal } = useContactModal();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -86,12 +88,13 @@ export function Navbar() {
           </div>
         ) : (
           <div className="hidden items-center gap-3 md:flex">
-            <Link
-              href="/#contact"
+            <button
+              type="button"
+              onClick={openContactModal}
               className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3.5 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-accent/50 hover:text-accent"
             >
               Connect
-            </Link>
+            </button>
           </div>
         )}
 
@@ -139,13 +142,16 @@ export function Navbar() {
             })}
           </ul>
           <div className="mt-4 border-t border-border pt-4">
-            <Link
-              href="/#contact"
-              onClick={() => setMobileOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openContactModal();
+              }}
               className="inline-flex w-full items-center justify-center rounded-md border border-border bg-elevated px-4 py-2 font-mono text-xs text-foreground transition-colors hover:border-accent/50 hover:text-accent"
             >
               Connect
-            </Link>
+            </button>
           </div>
         </div>
       ) : null}

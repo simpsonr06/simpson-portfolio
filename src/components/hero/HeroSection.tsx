@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { SignalCoreLoader } from "@/components/hero/SignalCoreLoader";
+import { useContactModal } from "@/components/ui/ContactModal";
 import { profile } from "@/data/profile";
 
 const SIGNAL_DOMAINS = [
@@ -16,6 +17,7 @@ const SIGNAL_DOMAINS = [
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const { openContactModal } = useContactModal();
 
   const fadeUp = (delay: number) =>
     prefersReducedMotion
@@ -93,13 +95,14 @@ export function HeroSection() {
               />
             </Link>
 
-            <a
-              href="#contact"
+            <button
+              type="button"
+              onClick={openContactModal}
               className="inline-flex items-center gap-2 rounded-md border border-border bg-surface/90 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:bg-elevated"
             >
               <Mail className="h-4 w-4 text-muted" aria-hidden="true" />
               Contact
-            </a>
+            </button>
 
             <div className="flex items-center gap-2 sm:ml-2">
               {profile.socialLinks.map((social) => (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { useContactModal } from "@/components/ui/ContactModal";
 import { profile } from "@/data/profile";
 
 const FOOTER_LINKS = [
@@ -12,11 +13,11 @@ const FOOTER_LINKS = [
   { href: "/research/", label: "Research" },
   { href: "/shelf/", label: "Shelf" },
   { href: "/about/", label: "About" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { openContactModal } = useContactModal();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -57,12 +58,13 @@ export function Footer() {
             </h2>
           </div>
 
-          <Link
-            href="/#contact"
+          <button
+            type="button"
+            onClick={openContactModal}
             className="self-start rounded-md bg-accent px-5 py-2.5 font-mono text-xs font-medium text-[#04120c] transition-opacity hover:opacity-90 md:self-end"
           >
             Get in Touch
-          </Link>
+          </button>
         </div>
 
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
@@ -82,6 +84,15 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={openContactModal}
+                  className="transition-colors hover:text-foreground"
+                >
+                  Contact
+                </button>
+              </li>
             </ul>
           </nav>
         </div>

@@ -12,8 +12,9 @@ export const profile: Profile = {
     "My work spans application and infrastructure security, applied machine learning, LLM and RAG pipelines, backend architecture, and full-stack web engineering — moving from problem framing and threat modeling to reproducible testing and deployment.",
     "Rather than treating security, AI, and software engineering as isolated silos, I design systems where deterministic verification, clean data pipelines, and resilient architecture reinforce each other.",
   ],
-  // Set email and resumeUrl once verified contact details are ready
-  email: undefined,
+  email: "simpsonranga06@gmail.com",
+  phone: "+91 8270793030",
+  phoneHref: "tel:+918270793030",
   resumeUrl: undefined,
   availability: {
     enabled: false,
