@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { assetPath, cn } from "@/lib/utils";
@@ -20,7 +20,6 @@ const NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -35,13 +34,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/90 bg-background/90 backdrop-blur-sm">
-      {!prefersReducedMotion ? (
-        <motion.div
-          className="h-[2px] w-full origin-left bg-accent/80"
-          style={{ scaleX }}
-          aria-hidden="true"
-        />
-      ) : null}
+      <motion.div
+        className="h-[2px] w-full origin-left bg-accent/80 motion-reduce:hidden"
+        style={{ scaleX }}
+        aria-hidden="true"
+      />
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"

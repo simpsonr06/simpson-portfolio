@@ -1,10 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
-import { HeroAtmosphere } from "@/components/hero/HeroAtmosphere";
+import { SignalCoreLoader } from "@/components/hero/SignalCoreLoader";
 import { profile } from "@/data/profile";
+
+const SIGNAL_DOMAINS = [
+  "CYBERSECURITY",
+  "AI SYSTEMS",
+  "SOFTWARE ENGINEERING",
+  "RESEARCH",
+] as const;
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -25,39 +33,38 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32 lg:py-36"
+      className="signal-grid-bg relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden border-b border-border bg-background py-16 sm:py-20"
     >
-      <HeroAtmosphere />
+      {/* Subtle radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-1/4 h-[460px] w-[460px] rounded-full opacity-20 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, transparent 70%)",
+        }}
+      />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="lg:col-span-7">
           <motion.div
             {...fadeUp(0)}
             className="flex flex-wrap items-center gap-3"
           >
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
-              {profile.name}
+              {profile.brand}
             </span>
             <span className="text-border" aria-hidden="true">
               /
             </span>
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
               {profile.designation}
             </span>
-            {profile.availability.enabled ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-accent"
-                  aria-hidden="true"
-                />
-                {profile.availability.label}
-              </span>
-            ) : null}
           </motion.div>
 
           <motion.h1
             {...fadeUp(0.08)}
-            className="mt-7 text-4xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-[68px] lg:leading-[1.06]"
+            className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-[66px] lg:leading-[1.04]"
           >
             {profile.headline[0]}
             <br />
@@ -66,17 +73,17 @@ export function HeroSection() {
 
           <motion.p
             {...fadeUp(0.16)}
-            className="mt-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+            className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
           >
             {profile.subheadline}
           </motion.p>
 
           <motion.div
             {...fadeUp(0.24)}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <a
-              href="#projects"
+            <Link
+              href="/projects/"
               className="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-[#04120c] transition-all hover:opacity-90"
             >
               Explore Projects
@@ -84,7 +91,7 @@ export function HeroSection() {
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
-            </a>
+            </Link>
 
             <a
               href="#contact"
@@ -113,6 +120,30 @@ export function HeroSection() {
               ))}
             </div>
           </motion.div>
+
+          <motion.div
+            {...fadeUp(0.32)}
+            className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/80 pt-5"
+          >
+            {SIGNAL_DOMAINS.map((domain, idx) => (
+              <span
+                key={domain}
+                className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-muted"
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    idx % 2 === 0 ? "bg-accent" : "bg-cyan"
+                  }`}
+                  aria-hidden="true"
+                />
+                {domain}
+              </span>
+            ))}
+          </motion.div>
+        </div>
+
+        <div className="relative h-[320px] sm:h-[380px] lg:col-span-5 lg:h-[480px]">
+          <SignalCoreLoader />
         </div>
       </div>
     </section>

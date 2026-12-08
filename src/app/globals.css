@@ -6,6 +6,7 @@
   --color-surface: var(--bg-surface);
   --color-elevated: var(--bg-elevated);
   --color-accent: var(--accent-primary);
+  --color-cyan: var(--accent-secondary);
   --color-foreground: var(--text-primary);
   --color-muted: var(--text-secondary);
   --color-border: var(--border-subtle);
@@ -43,11 +44,17 @@ body {
 }
 
 ::selection {
-  background-color: rgba(16, 185, 129, 0.25);
+  background-color: rgba(16, 185, 129, 0.28);
   color: #f5f7f5;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+}
+
+.signal-grid-bg {
+  background-image: linear-gradient(to right, rgba(30, 38, 34, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 38, 34, 0.45) 1px, transparent 1px);
+  background-size: 48px 48px;
 }

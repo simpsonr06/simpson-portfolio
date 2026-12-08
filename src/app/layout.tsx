@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CursorReticle } from "@/components/ui/CursorReticle";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -67,6 +68,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Navbar />
+        <CursorReticle />
         <main id="main-content" className="flex-1">
           {children}
         </main>

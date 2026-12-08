@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, FileCode2 } from "lucide-react";
+import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { getArticleBySlug, writingArticles } from "@/data/writing";
 
 export const dynamicParams = false;
@@ -46,6 +47,7 @@ export default async function WritingArticlePage({
 
   return (
     <article className="bg-background py-16 sm:py-24">
+      <ReadingProgress />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/writing/"
