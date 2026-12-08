@@ -13,6 +13,7 @@ export const projects: Project[] = [
     image: "/projects/blue-force.png",
     imageAlt: "Blue Force security overview dashboard showing posture metrics and telemetry stream",
     githubUrl: "https://github.com/simpsonr06/BlueForce",
+    caseStudyUrl: "/projects/blue-force/",
     highlights: [
       "Interactive exposure graph modeling identities, credentials, channels, and cloud resources",
       "Deterministic rule engine separating observed telemetry from inferred provenance",
@@ -78,6 +79,7 @@ export const projects: Project[] = [
     status: "Tested",
     stack: ["Python", "Scikit-learn", "Statsmodels", "FastAPI", "React", "TypeScript"],
     githubUrl: "https://github.com/simpsonr06/ivf-insight",
+    caseStudyUrl: "/projects/ivf-insight/",
     highlights: [
       "45 automated tests passing across data reconciliation, API, and modeling pipelines",
       "Strict chronological holdout evaluation (2024-01-01 cutoff) with bootstrap confidence intervals",

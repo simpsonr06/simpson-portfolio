@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { assetPath, cn } from "@/lib/utils";
@@ -18,6 +20,13 @@ const NAV_ITEMS = [
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -55,16 +64,23 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/90 bg-background/90 backdrop-blur-sm">
+      {!prefersReducedMotion ? (
+        <motion.div
+          className="h-[2px] w-full origin-left bg-accent/80"
+          style={{ scaleX }}
+          aria-hidden="true"
+        />
+      ) : null}
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           className="font-mono text-sm font-semibold tracking-[0.16em] text-foreground transition-colors hover:text-accent"
         >
           {profile.brand}
-        </a>
+        </Link>
 
         {/* Desktop navigation */}
         <ul className="hidden items-center gap-1 md:flex">
@@ -72,8 +88,8 @@ export function Navbar() {
             const isActive = activeId === item.id;
             return (
               <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
+                <Link
+                  href={`/#${item.id}`}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
                     "rounded-md px-3 py-1.5 text-sm transition-colors",
@@ -83,7 +99,7 @@ export function Navbar() {
                   )}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -103,12 +119,12 @@ export function Navbar() {
           </div>
         ) : (
           <div className="hidden items-center gap-3 md:flex">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3.5 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-accent/50 hover:text-accent"
             >
               Connect
-            </a>
+            </Link>
           </div>
         )}
 
@@ -140,8 +156,8 @@ export function Navbar() {
               const isActive = activeId === item.id;
               return (
                 <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
+                  <Link
+                    href={`/#${item.id}`}
                     onClick={handleLinkClick}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
@@ -152,7 +168,7 @@ export function Navbar() {
                     )}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}

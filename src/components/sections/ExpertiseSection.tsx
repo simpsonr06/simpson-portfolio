@@ -1,6 +1,7 @@
 import { skillCategories } from "@/data/expertise";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { DomainVisual } from "@/components/visualizations/DomainVisuals";
 
 export function ExpertiseSection() {
   return (
@@ -22,6 +23,19 @@ export function ExpertiseSection() {
               className="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors hover:border-[#323c35]"
             >
               <div>
+                <div className="mb-4 rounded-lg border border-border/80 bg-background/80 px-3 py-2">
+                  <DomainVisual
+                    variant={
+                      category.id as
+                        | "cybersecurity"
+                        | "ai-llm"
+                        | "machine-learning"
+                        | "backend"
+                        | "frontend"
+                        | "devops"
+                    }
+                  />
+                </div>
                 <h3 className="text-lg font-semibold text-foreground">
                   {category.title}
                 </h3>

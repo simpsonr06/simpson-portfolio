@@ -14,6 +14,7 @@ export const researchItems: ResearchItem[] = [
       "Zero-hallucination bracketed citation bounds checking",
     ],
     repoUrl: "https://github.com/simpsonr06/the-relay",
+    caseStudyUrl: "/projects/the-relay/",
   },
   {
     id: "url-risk-analyser",
@@ -28,6 +29,7 @@ export const researchItems: ResearchItem[] = [
       "SQLite WAL persistence with deterministic 0–100 risk scoring",
     ],
     repoUrl: "https://github.com/simpsonr06/url-risk-analyser",
+    caseStudyUrl: "/projects/url-risk-analyzer/",
   },
   {
     id: "security-research-backlog",

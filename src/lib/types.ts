@@ -61,6 +61,7 @@ export interface ResearchItem {
   summary: string;
   focusPoints: string[];
   repoUrl?: string;
+  caseStudyUrl?: string;
 }
 
 export interface SocialLink {
